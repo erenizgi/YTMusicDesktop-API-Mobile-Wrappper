@@ -4,6 +4,7 @@
     "slug": "ytm-remote",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./icon.png",
     "userInterfaceStyle": "dark",
     "android": { "package": "com.senkop.ytmremote" },
     "ios": {
@@ -14,7 +15,16 @@
       }
     },
     "plugins": [
-      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0B0D",
+          "image": "./icon.png",
+          "imageWidth": 200
+        }
+      ],
+      "./plugins/withDesktopVolumeKeys"
     ]
   }
 }

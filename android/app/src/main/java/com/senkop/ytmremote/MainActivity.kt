@@ -1,9 +1,13 @@
 package com.senkop.ytmremote
+import expo.modules.splashscreen.SplashScreenManager
 
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
 
+import com.facebook.react.ReactApplication
 import com.facebook.react.ReactActivity
+import com.facebook.react.modules.core.DeviceEventManagerModule
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
@@ -15,7 +19,10 @@ class MainActivity : ReactActivity() {
     // Set the theme to AppTheme BEFORE onCreate to support
     // coloring the background, status bar, and navigation bar.
     // This is required for expo-splash-screen.
-    setTheme(R.style.AppTheme);
+    // setTheme(R.style.AppTheme);
+    // @generated begin expo-splashscreen - expo prebuild (DO NOT MODIFY) sync-f3ff59a738c56c9a6119210cb55f0b613eb8b6af
+    SplashScreenManager.registerOnActivity(this)
+    // @generated end expo-splashscreen
     super.onCreate(null)
   }
 
@@ -24,6 +31,27 @@ class MainActivity : ReactActivity() {
    * rendering of the component.
    */
   override fun getMainComponentName(): String = "main"
+
+  override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    val isVolumeKey = event.keyCode == KeyEvent.KEYCODE_VOLUME_UP ||
+      event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
+    val reactContext = if (DesktopVolumeKeysModule.enabled && isVolumeKey) {
+      (application as? ReactApplication)?.reactHost?.currentReactContext
+    } else {
+      null
+    }
+    if (reactContext != null) {
+      if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
+        val direction = if (event.keyCode == KeyEvent.KEYCODE_VOLUME_UP) "up" else "down"
+        reactContext
+          .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter::class.java)
+          ?.emit("DesktopVolumeKey", direction)
+      }
+      return true
+    }
+    return super.dispatchKeyEvent(event)
+  }
+
 
   /**
    * Returns the instance of the [ReactActivityDelegate]. We use [DefaultReactActivityDelegate]
