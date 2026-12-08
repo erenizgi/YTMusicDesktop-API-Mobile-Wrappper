@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "YTM Remote",
+    "slug": "ytm-remote",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": { "package": "com.senkop.ytmremote" },
+    "ios": {
+      "bundleIdentifier": "com.senkop.ytmremote",
+      "infoPlist": {
+        "NSAppTransportSecurity": { "NSAllowsArbitraryLoads": true },
+        "NSLocalNetworkUsageDescription": "Connect to YTMDesktop on your PC"
+      }
+    },
+    "plugins": [
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ]
+  }
+}
